@@ -515,7 +515,7 @@ POST /server/
 ### 传入参数
 
 `name`参数是唯一，不能重复
-`token`参数是可选，如果留空则由服务器产生
+`token`参数是可选，如果留空则由服务器自动生成密钥
 
 ### 接口返回值
 - 201 创建成功
@@ -538,7 +538,7 @@ POST /server/
 |body|body|object| 否 ||none|
 |» id|body|integer| 否 ||none|
 |» name|body|string| 是 ||none|
-|» token|body|string| 否 ||none|
+|» token|body|string| 是 ||如果需要服务器自动生成密钥，字符串留空即可|
 
 > 返回示例
 
@@ -813,17 +813,22 @@ POST /sshkeys/{user}
 |body|body|object| 否 ||none|
 |» id|body|integer| 否 ||none|
 |» userId|body|integer| 是 ||none|
-|» key|body|string| 否 ||可选，如置空表示服务器生成，反之为自定义|
+|» key|body|string| 是 ||如置空表示服务器生成，反之为自定义|
 
 > 返回示例
 
 > 201 Response
 
+如果为服务器创建的公钥，则返回数据中还有服务器创建公钥的私钥。
+
+如果为自定义的公钥，则返回数据中仅有公钥。
+
 ```json
 {
-  "id": 0,
-  "userId": 0,
-  "key": "string"
+   "privateKey": "-----BEGIN RSA PRIVATE KEY-----\r\nMIIEowIBAAKCAQEA2FUMnFUwz7k09kBVTCbN3tZFooSNU5cIztPcRKsA0FgBhtbh\r\nhaJ8HzEW7916SfZSCvlr6JUY09Gtwzr5musYyr33VNzv3G19lRTghjZ5en/BJQK+\r\nSl72002idwfNLySEfs1wUGxbO3FHXAudGcQnII7s1gnKsUqnrF97+AEAsVnUpw9j\r\nLUk3sIYhGGaKEnm+xJOgAGpgqgI1sZqpKgpGZf0Zs2ukPYjgdQvJLvx0mHWWE45z\r\nHOn0BEkljWNYBEunE9D+oQRP6rWwYpPsgfEPGTVtwd6sJJw5YN1S2I2B67hz5KlM\r\nc36uGiESooc+awtxTDjC/68OF9b/f4FxeQGt8QIDAQABAoIBAAmOYDs7rCdQ6B0E\r\npH/zqt5wGq1eK5wIrPPt+enyn9uUN6UMMvQjRFZgZcH8x50iy2b+s5yXkXwx4/oe\r\nzc3hGrxB/f36sIHNOGHwhSaIm38ky5Rl9Z/1Z/PXlxio+JBfjZbIXnC/CJysmVlg\r\njfUIbC4NAjtGPXTtdlCv+xrueGhdGalUR71UMc6V9hxFcqiwNBAIpy9NUqB+tpQy\r\nqe7uGNwTTYXM83z65zyekgKj0dk85jDVWavNkoLKyOlsjB1zT+6rbqp9TFC43aQE\r\nK8J30xTw70sQNabpB9MdUFLbbLIakkZOeGR4x7llZaTB6dYaHSpzy6DNzC/HyXxq\r\nwjHMtZ0CgYEA3MqMocXc6yTLGO4jMUQsiQmfpWcVQrp6B4yu9EdIP7HNcfrTL0ad\r\nJVThKJgk0e+xLrwqb80Q6qlGVXJZZRLAW8giCn+dzH8fG2Gna2yPdIy4HP+a148m\r\nX3yKSDgttqbKkZ3TBxCWgkSWu5sPcs0ovFbG3O3FWFgk5FJql+1XAocCgYEA+tR4\r\nDLDprajYEDEFzpSR8NLalKUjEqIJ5ef43uzWB5KoTpOAjkLYnHu09kH3VoRyCfwV\r\ntZHh2gOeHoXoebVgBNHip473YE/7iPzfb8iS5ekSj870RSR6Hn/biT2fPJZvwGth\r\nZTnFwVnRhXC8oOeM/wL6ViTjKsbcWfEzn5NeUccCgYEAzcd2BPydpwcWx3iDklJA\r\n08QFaCpINXYJb+nd0cxx+PNlUFr+4ywEIJwYcjZC8utcDvvO7X6JyrvT0qWNzdcJ\r\nM0G3AGPqlYLRYjrEyClZFr5khppwHYHMuOghFahOatLPL6KR4R7DuEvm1Jlzb4Lo\r\n+YhDNfvhlzInyClMMadCFhcCgYAB3C1/upghB42CoTpvy75BUO76Bzd5XeZA5DV+\r\nQbdcmwPQgVuEso40qt4urVKOO7E0zb/Ddu971GcJxuhwbp3lq0DJCVBgUHeHDokB\r\npTUhq1bN5jT9hkW5kC0qmWBi7KKrhKBWRdVnl6jsGmfrsYvkIDuHBAMDQDJGIHnH\r\nhyo95QKBgHFznUh8vxWbsZw53E1iTzZrJlzee9ZYH+teIHkBb+6vpHdSTkyzka9N\r\nxeTq9COw4FqCM3IgeEGJhRYm3nPJGiX4R8AtSP31tg9SCMvPvE4YONJjCuHAkyZr\r\noeqFMoDVrqsIDDwqg+l/lw8ZB92cv47eJdMHptLaSb3kBCdPBhYV\r\n-----END RSA PRIVATE KEY-----\r\n",
+   "id": 6,
+   "key": "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDYVQycVTDPuTT2QFVMJs3e1kWihI1TlwjO09xEqwDQWAGG1uGFonwfMRbv3XpJ9lIK+WvolRjT0a3DOvma6xjKvfdU3O/cbX2VFOCGNnl6f8ElAr5KXvbTTaJ3B80vJIR+zXBQbFs7cUdcC50ZxCcgjuzWCcqxSqesX3v4AQCxWdSnD2MtSTewhiEYZooSeb7Ek6AAamCqAjWxmqkqCkZl/Rmza6Q9iOB1C8ku/HSYdZYTjnMc6fQESSWNY1gES6cT0P6hBE/qtbBik+yB8Q8ZNW3B3qwknDlg3VLYjYHruHPkqUxzfq4aIRKihz5rC3FMOML/rw4X1v9/gXF5Aa3x r.ofcdunj@qq.com",
+   "userId": 1
 }
 ```
 
@@ -967,6 +972,9 @@ POST /relation
 管理员权限
 ### 传入参数
 不能在数据库中重复创建
+
+输入的用户id和服务器必须是有效的id
+
 ### 接口返回值
 - 201 创建成功
 - 400 非法请求
